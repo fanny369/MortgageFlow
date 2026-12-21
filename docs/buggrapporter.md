@@ -31,7 +31,7 @@ Fel och avvikelser som jag hittade under testningen.
 | Faktiskt resultat | Sammanlagt 16 avvikande rader. Bland annat hade ansökan 1 betalats ut den 9 september men godkänts först den 10 september |
 | Orsak | Datumen i historiken räknades fram med ett fast antal dagar och jämfördes inte med besluten |
 | Åtgärd | Skriptet för testdata rättades så att datumen följer beslut och kreditbedömningar |
-| Status | Åtgärdad. Efter omladdning ger alla kontroller 0 |
+| Status | Åtgärdad.Efter att testdatan lästs in igen ger alla kontroller 0 rader.|
 
 ## BUG-03 – Villkoren hade kvar ett felstavat tabellnamn
 
