@@ -13,8 +13,8 @@ Fel och avvikelser som jag hittade under testningen.
 | Fält | Innehåll |
 |---|---|
 | Allvarlighet | Medel |
-| Krav | VR-10: skuldkvot över 6 eller betalningsanmärkning ger riskklass Hög |
-| Steg för att återskapa | 1. `BEGIN;`<br>2. Lägg in en kreditbedömning med `debt_ratio = 7` och `risk_level = 'Låg'`.<br>3. Kör kontrollfrågan för VR-10.<br>4. `ROLLBACK;` |
+| Krav | KRAV-14: skuldkvot över 6 eller betalningsanmärkning ska ge riskklass Hög |
+| Steg för att återskapa | 1. `BEGIN;`<br>2. Lägg in en kreditbedömning med `debt_ratio = 7` och `risk_level = 'Låg'`.<br>3. Kör kontrollfrågan Q07.<br>4. `ROLLBACK;` |
 | Förväntat resultat | Databasen avvisar raden |
 | Faktiskt resultat | Raden sparas. Kontrollfrågan hittar den |
 | Orsak | Regeln är ingen CHECK i databasen, den kontrolleras bara med en fråga |
