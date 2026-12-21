@@ -1,4 +1,4 @@
-# Krav
+
 # Krav
 
 Processerna MF-01 till MF-08 kommer från uppgiftsbeskrivningen i kursen. Utifrån dem skrev jag krav som går att testa. Varje krav har ett ID (KRAV-01, KRAV-02 …) och visar vilket test som verifierar det. Kolumnen Källa visar vilken process kravet kommer från. Testfallen finns i [testfall.md](testfall.md).
