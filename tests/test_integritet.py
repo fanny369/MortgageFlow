@@ -65,5 +65,5 @@ def test_tc03_ansokan_for_bostad_som_inte_finns(conn):
             INSERT INTO application(application_id,property_id,loan_amount)
             VALUES (23, 999, 2000000)
         """)
-    assert fel.value.diag.constraint_name == "application_pkey"
+    assert fel.value.diag.constraint_name == "application_property_id_fkey"
     
