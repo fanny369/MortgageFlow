@@ -66,4 +66,11 @@ def test_tc03_ansokan_for_bostad_som_inte_finns(conn):
             VALUES (23, 999, 2000000)
         """)
     assert fel.value.diag.constraint_name == "application_property_id_fkey"
+
+    # steg4:ansökan 23 finns inte
+    conn.rollback()
+    antal = conn.execute(
+        "SELECT COUNT(*) FROM application WHERE application_id = 23"
+    ).fetchone()[0]
+    assert antal == 0
     
