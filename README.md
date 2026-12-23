@@ -65,4 +65,4 @@ Testdatan är vald utifrån reglerna, inte för att få många rader. Därför f
 - En handläggare kan se alla ärenden, inte bara sina egna. Det skulle kräva Row Level Security.
 - Statusändringar loggas inte automatiskt. Historiken skrivs med en egen INSERT.
 - Regler som gäller flera tabeller, till exempel att lånet inte får vara större än bostadens värde, kontrolleras med frågor och inte av databasen.
-mortgage flow project.
+
