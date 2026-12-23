@@ -58,4 +58,12 @@ def test_tc03_ansokan_for_bostad_som_inte_finns(conn):
         "SELECT COUNT(*) FROM property WHERE property_id = 999"
     ).fetchone()[0]
     assert antal == 0
+
+    # steg 2 och 3: ansökan med property_id = 999 ska avvisas
+    with pytest.raises(psycopg.errors.ForeignKeyViolation) as fel:
+        conn.execute("""
+            INSERT INTO application(application_id,property_id,loan_amount)
+            VALUES (23, 999, 2000000)
+        """)
+    assert fel.value.diag.contraint_name == "property_pkey"
     
