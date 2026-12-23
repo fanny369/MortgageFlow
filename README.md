@@ -43,6 +43,50 @@ Jag har använt PostgreSQL 18 och pgAdmin 4.
 
 I `07_roller.sql` står `BYT_TILL_EGET_LOSENORD` i stället för riktiga lösenord. Byt ut dem innan du kör filen.
 
+
+## Testning
+
+Testerna är kravbaserade: varje testfall är kopplat till ett krav. Jag har använt gränsvärdesanalys, ekvivalensklasser och både positiva och negativa tester. Prestanda, samtidiga användare och API testas inte, eftersom projektet bara har en databas med liten testdata.
+
+- [Krav](docs/krav.md)
+- [Testfall](docs/testfall.md)
+- [Testresultat](docs/testresultat.md)
+- [Buggrapporter](docs/buggrapporter.md)
+- [Behörighetsmatris](docs/behorighetsmatris.md)
+
+## Automatiserade tester
+
+Testfallen i `sql/05_integritetstester.sql` automatiseras med Python och pytest. Testerna ligger i mappen `tests/` och heter som testfallen, till exempel `test_tc01_dubblett_av_kund_id`. Varje test körs i en transaktion som rullas tillbaka efteråt, så testdatan ändras inte.
+
+Så kör du testerna:
+
+1. Skapa databasen och läs in testdatan enligt stegen ovan.
+2. Skapa en virtuell miljö och installera paketen:
+
+   ```bash
+   python -m venv .venv
+   source .venv/Scripts/activate
+   pip install -r requirements.txt
+   ```
+
+3. Skapa en fil `.env` i projektets rotmapp med uppgifterna till databasen:
+
+   ```
+   DB_HOST=localhost
+   DB_PORT=5432
+   DB_NAME=mortgageflow_test
+   DB_USER=postgres
+   DB_PASSWORD=ditt_lösenord
+   ```
+
+   Filen finns med i `.gitignore` och laddas aldrig upp.
+
+4. Kör testerna:
+
+   ```bash
+   pytest -v
+   ```
+   
 ## Roller
 
 | Roll | Kan göra |
