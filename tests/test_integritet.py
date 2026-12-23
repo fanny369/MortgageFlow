@@ -49,3 +49,13 @@ def test_tc02_ny_kund_med_nytt_id(conn):
     ).fetchone()
     assert status == "Aktiv"
     assert skapad == date.today()
+
+
+
+def test_tc03_ansokan_for_bostad_som_inte_finns(conn):
+    # steg 1: bostad 999 finns inte
+    antal = conn.execute(
+        "SELECT COUNT(*) FROM property WHERE property_id = 999"
+    ).fetchone()[0]
+    assert antal == 0
+    
